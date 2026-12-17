@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc mừng sinh nhật Hân Lê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=Dancing+Script:wght@700&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fullscreen celebratory canvas layers -->
+  <canvas id="balloonsCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main Celebration Stage (starts immediately) -->
+  <main id="celebrationStage" class="celebration-stage active" aria-live="polite">
+    <div class="centerpiece-stack">
+      <!-- Curved / Arched Heading -->
+      <div class="arch-title-wrap">
+        <svg class="arch-svg" viewBox="0 0 760 175" role="img" aria-label="Chúc mừng sinh nhật Hân Lê">
+          <defs>
+            <path id="birthdayArch" d="M 48,158 Q 380,14 712,158" />
+            <linearGradient id="archGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff3d8b" />
+              <stop offset="35%" stop-color="#ff6b6b" />
+              <stop offset="68%" stop-color="#ff9f1c" />
+              <stop offset="100%" stop-color="#ff3d8b" />
+            </linearGradient>
+            <filter id="archShadow" x="-10%" y="-20%" width="120%" height="150%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.95" />
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#ff4d94" flood-opacity="0.28" />
+            </filter>
+          </defs>
+          <text class="arch-text" filter="url(#archShadow)">
+            <textPath href="#birthdayArch" startOffset="50%" text-anchor="middle">
+              Chúc mừng sinh nhật Hân Lê
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
+      <!-- Center 3D Photo -->
+      <div class="photo-3d-scene">
+        <div class="photo-3d-card" id="heroCard" title="Di chuột để nghiêng 3D • Nhấn để bắn thêm pháo hoa">
+          <div class="photo-glow"></div>
+          <div class="photo-depth-layer"></div>
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <img src="assets/portrait.jpg" alt="Hân Lê" class="hero-photo" />
+              <div class="photo-sheen" id="cardSheen"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Floating Corner Controls -->
+    <div class="mini-controls">
+      <button id="btnBurst" class="mini-btn" type="button" title="Bắn thêm pháo hoa &amp; pháo giấy">
+        🎆 Bắn Thêm
+      </button>
+      <button id="btnAudio" class="mini-btn" type="button" aria-pressed="true" title="Bật / Tắt nhạc">
+        <span id="audioIcon">🎵</span>
+      </button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

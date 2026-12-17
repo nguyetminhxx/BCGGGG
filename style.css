@@ -1,0 +1,250 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 198, 224, 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(186, 232, 255, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(255, 233, 179, 0.78) 0%, transparent 55%),
+    linear-gradient(155deg, #fff5fa 0%, #fffaf0 48%, #eef8ff 100%);
+  color: #4a1c40;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fullscreen Canvas Layers */
+#balloonsCanvas,
+#fxCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#balloonsCanvas { z-index: 4; }
+#fxCanvas { z-index: 5; }
+
+/* =========================================================
+   MAIN CELEBRATION STAGE
+   ========================================================= */
+.celebration-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.centerpiece-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(94vw, 760px);
+  margin-top: -14px;
+}
+
+/* Curved / Arched Heading */
+.arch-title-wrap {
+  width: min(94vw, 720px);
+  margin-bottom: -36px;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(38px) scale(0.45);
+}
+
+.celebration-stage.active .arch-title-wrap {
+  animation: archPopIn 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) 0.05s forwards;
+}
+
+.arch-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.arch-text {
+  font-family: 'Dancing Script', 'Pacifico', cursive;
+  font-size: 54px;
+  font-weight: 700;
+  fill: url(#archGrad);
+  letter-spacing: 0.5px;
+}
+
+/* Center 3D Photo */
+.photo-3d-scene {
+  perspective: 1150px;
+  z-index: 10;
+  opacity: 0;
+  transform: scale(0.45) translateY(30px);
+}
+
+.celebration-stage.active .photo-3d-scene {
+  animation: photoPopIn 0.95s cubic-bezier(0.22, 1.32, 0.36, 1) 0.2s forwards;
+}
+
+.photo-3d-card {
+  position: relative;
+  width: clamp(235px, 36vh, 330px);
+  height: clamp(295px, 46vh, 415px);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+
+.photo-glow {
+  position: absolute;
+  inset: -24px;
+  border-radius: 36px;
+  background: radial-gradient(circle, rgba(255, 117, 175, 0.35), rgba(255, 209, 102, 0.26) 50%, transparent 74%);
+  transform: translateZ(-48px);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.photo-depth-layer {
+  position: absolute;
+  inset: 6px -6px -10px 6px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffd6e8, #ffe5b4);
+  transform: translateZ(-18px);
+  box-shadow: 0 24px 48px rgba(176, 70, 125, 0.24);
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff4f9 55%, #fff8e6 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 20px 44px rgba(180, 65, 120, 0.22),
+    0 0 0 2px rgba(255, 166, 201, 0.45);
+  transform-style: preserve-3d;
+}
+
+.photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  transform: translateZ(24px);
+  box-shadow: 0 12px 26px rgba(120, 40, 80, 0.18);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.photo-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.35), transparent 60%);
+  pointer-events: none;
+}
+
+/* Minimal Corner Controls */
+.mini-controls {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+}
+
+.mini-btn {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 185, 0.45);
+  background: rgba(255, 255, 255, 0.85);
+  color: #8f2358;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(180, 65, 120, 0.16);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.mini-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes archPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(44px) scale(0.35);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes photoPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(36px) rotateY(-25deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-4px) rotateY(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotateY(0deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .arch-title-wrap {
+    margin-bottom: -18px;
+  }
+
+  .arch-text {
+    font-size: 58px;
+  }
+
+  .photo-3d-card {
+    width: clamp(220px, 56vw, 285px);
+    height: clamp(278px, 70vw, 355px);
+  }
+
+  .mini-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+}
